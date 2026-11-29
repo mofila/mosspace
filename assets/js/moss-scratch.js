@@ -20,6 +20,7 @@
   let processedStampCount = 0;
   let scratchSessionId = createSessionId();
   let rewardClaimed = false;
+  window.getMossScratchState = () => ({ sessionId: scratchSessionId, rewardClaimed });
 
   function createSessionId() {
     return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 9)}`;
