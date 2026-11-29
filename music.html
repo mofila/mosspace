@@ -3,6 +3,7 @@
 <meta charset="UTF-8">
 <title>戳戳苔蘚｜蘚・微境</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet"><style>
+    p{font-size:18px}
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -17,7 +18,7 @@
     overflow-x: hidden;
     overflow-y: auto;
     touch-action: manipulation;
-    padding-bottom: 34px;
+
   }
   h1 {
     font-size: 20px;
@@ -27,7 +28,7 @@
   }
   p.sub {
     margin: 0 0 28px;
-    font-size: 13px;
+    font-size: 15px;
     color: #567a4e;
     opacity: 0.85;
     text-align: center;
@@ -36,10 +37,10 @@
   .music-layout{width:min(966px,calc(100% - 48px));margin:54px auto 72px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr);gap:clamp(32px,5.5vw,66px);align-items:start}
   .sound-column{min-width:0;width:100%}.music-intro{position:static;width:100%;margin:0 0 22px;text-align:left}
   .music-intro h1{width:100%;margin:0 0 8px;text-align:left;font-size:clamp(42px,5vw,68px)!important;line-height:1.1;letter-spacing:.03em;font-weight:900!important}
-  .music-intro p.sub{max-width:none;margin:0;padding:10px 0;text-align:left;font-size:clamp(14px,1.25vw,17px)!important;line-height:1.65;background:transparent}
+  .music-intro p.sub{max-width:none;margin:0;padding:10px 0;text-align:left;font-size:clamp(16px,1.25vw,19px)!important;line-height:1.65;background:transparent}
   .music-intro-space{display:none}.music-layout .panel{width:100%;margin-top:16px;gap:13px}.music-layout .row span:first-child{width:90px}.music-layout #downloadBtn{width:100%;margin-top:17px}.music-layout #downloadStatus{margin:8px 0 0;text-align:left}
   .moss-stage{min-height:366px;width:100%;padding:22px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:25px;background:transparent}
-  .moss-stage #mossWrap{width:min(290px,86%);height:250px}.moss-stage .hint{max-width:100%;margin:0;text-align:center;font-size:15px!important;line-height:1.7;opacity:.72}
+  .moss-stage #mossWrap{width:min(290px,86%);height:250px}.moss-stage .hint{max-width:100%;margin:0;text-align:center;font-size:17px!important;line-height:1.7;opacity:.72}
   @media(max-width:860px){.music-layout{width:min(600px,calc(100% - 40px));grid-template-columns:1fr;gap:28px;margin:34px auto 60px}.music-intro{text-align:center}.music-intro h1,.music-intro p.sub{text-align:center}.moss-stage{min-height:340px}}
   @media(max-width:520px){.music-layout{width:calc(100% - 30px);margin:25px auto 56px;gap:20px}.music-intro h1{font-size:42px!important}.music-layout .row span:first-child{width:82px}.moss-stage{min-height:300px;padding:18px 12px}.moss-stage #mossWrap{height:225px}}
   #mossWrap {
@@ -85,7 +86,7 @@
 
   .hint {
     margin-top: 26px;
-    font-size: 12px;
+    font-size: 14px;
     color: #4a6b42;
     opacity: 0.6;
   }
@@ -131,23 +132,20 @@
   .preset-row button,#clearGarden,.brush-choice{border:1px solid rgba(74,110,60,.22);border-radius:999px;background:#ffffff82;color:#46663d;padding:6px 11px;font:inherit;font-size:11px;cursor:pointer}
   .preset-row button:hover,.preset-row button.selected,#clearGarden:hover,.brush-choice:hover,.brush-choice.selected{background:#60884f;color:white}
   .music-topbar{position:sticky;top:0;z-index:20;width:100%;background:rgba(247,245,233,.9);backdrop-filter:blur(14px);border-bottom:1px solid rgba(48,78,48,.12)}
-  #fullGardenCanvas{position:absolute;top:0;left:0;z-index:9;display:block;pointer-events:none;touch-action:none}
-  body.painting #fullGardenCanvas{pointer-events:auto;cursor:none}
-  #grassBrushCursor{position:fixed;z-index:11;width:92px;height:62px;left:0;top:0;opacity:0;pointer-events:none;transform:translate(-50%,-72%);filter:drop-shadow(0 2px 3px #23451c55)}
-  body.painting #grassBrushCursor{opacity:.92}
-  #brushFab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:32;width:60px;height:60px;display:grid;place-items:center;border:3px solid #674a25;border-radius:50%;background:#fdf9dc;color:#674a25;box-shadow:0 4px 0 #4a3418,0 8px 18px #0003;cursor:pointer;transition:transform .2s,background .2s}
-  #brushFab:hover{background:#f5edc8;transform:translateY(-2px)}#brushFab.open{transform:rotate(-8deg) scale(1.06)}#brushFab svg{width:34px;height:34px;display:block}
-  #brushMenu{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:31;width:min(320px,calc(100vw - 28px));display:flex;flex-direction:column;gap:10px;padding:15px;border:3px solid #674a25;border-radius:20px;background:#fdf9dc;box-shadow:0 8px 24px #0003;opacity:0;transform:translateY(10px) scale(.96);transform-origin:bottom right;pointer-events:none;transition:opacity .2s,transform .2s}
-  #brushMenu.open{opacity:1;transform:none;pointer-events:auto}.brush-menu-title{font-size:14px;font-weight:700;color:#594222}.brush-menu-hint{margin:-5px 0 0;color:#718060;font-size:10px;line-height:1.55}
-  .brush-size-row{display:grid;grid-template-columns:64px 1fr 38px;align-items:center;gap:8px;color:#594222;font-size:11px}.brush-size-row output{text-align:right;color:#718060;font-variant-numeric:tabular-nums}.brush-size-row input{width:100%;accent-color:#5f884d}
-  .brush-menu-actions{display:flex;flex-wrap:wrap;gap:7px}.brush-menu-actions button{border:1px solid #718b5a66;border-radius:999px;padding:8px 11px;background:#fffef3;color:#594222;font:inherit;font-size:11px;cursor:pointer}.brush-menu-actions button:hover{background:#60884f;color:#fff}.brush-menu-actions #paintToggle{background:#60884f;color:#fff;border-color:#60884f}.brush-menu-actions #paintToggle:hover{background:#4d733e}.brush-status{min-height:14px;color:#718060;font-size:10px}
-  body.painting{cursor:none}
+  
 </style><link rel=stylesheet href=assets/css/site-nav.css>
-<script src="/_sdk/b8467a1645732b5c.resizing_sdk.js" integrity="sha512-YCuZjcsaDrRKHi2y0lK29k33QUHuYdRvI3vb9gbuE6sP1BLzsGuZTnVPXUYiRfkdcIhUfFh9aNNDS/VnRcAYWQ=="></script><script src="/_sdk/9004216d282a9ba4.data_sdk.js" integrity="sha512-/mzxa459qqFtJ+3zVo1SrEfPBeA3N/1qyd1xQiMsOJYiGSyYcFhqn79DaV8lbrFwJURsFyIdrdQms9lzsNzptA=="></script></head>
+<script src="/_sdk/b8467a1645732b5c.resizing_sdk.js" integrity="sha512-YCuZjcsaDrRKHi2y0lK29k33QUHuYdRvI3vb9gbuE6sP1BLzsGuZTnVPXUYiRfkdcIhUfFh9aNNDS/VnRcAYWQ=="></script><script src="/_sdk/9004216d282a9ba4.data_sdk.js" integrity="sha512-/mzxa459qqFtJ+3zVo1SrEfPBeA3N/1qyd1xQiMsOJYiGSyYcFhqn79DaV8lbrFwJURsFyIdrdQms9lzsNzptA=="></script><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/minigame-typography.css"></head>
 <body data-html-import-id="html-import-0" data-template-id="__page-root" style="background: #f7f5e9;">
 
-<header class="music-topbar"><nav class="site-nav-wrap" aria-label="主要導覽"><a class="site-brand" href="index.html" aria-label="蘚・微境首頁"><span>蘚・微境 <i>/ MOSSPACE</i></span></a><div class="site-nav-links"><details class="site-nav-dropdown"><summary>卡牌介紹</summary><div class="site-nav-dropdown-menu"><a href="mosses.html">苔蘚</a><a href="stones.html">石頭</a><a href="bottles.html">生態瓶</a></div></details><a href="card.html">蘚靈石刻</a><details class="site-nav-dropdown"><summary>周邊商品</summary><div class="site-nav-dropdown-menu"><a href="moss-quote-stickers.html">苔語錄轉印貼</a><a href="peel-apart-film.html">撕拉片</a><a href="mini-acrylic-stands.html">微型壓克力立牌</a></div></details><a href="story.html">故事介紹</a><a href="music.html" aria-current="page">戳戳苔蘚</a><a href="about.html">About</a></div></nav></header><main class="music-layout"><section class="sound-column" aria-label="音效調整"><div class="music-intro"><h1 data-html-import-id="html-import-1" data-template-id="h1-0" class="canva-text" style="color: rgb(47, 74, 42); font-weight: 600; font-size: 20px;">戳戳苔蘚</h1>
-<p class="sub canva-text" data-html-import-id="html-import-2" data-template-id="p-1" style="color: rgb(86, 122, 78); font-size: 13px;">戳戳、拖曳拉伸苔蘚，或拿起畫筆種下一座小花園</p></div><div class="panel" data-html-import-id="html-import-12">
+<header class="music-topbar"><nav class="site-nav-wrap" aria-label="主要導覽"><a class="site-brand" href="index.html" aria-label="蘚・微境首頁"><span>蘚・微境 <i>/ MOSSPACE</i></span></a><div class="site-nav-links">
+        <a href="story.html">故事介紹</a>
+        <details class="site-nav-dropdown"><summary aria-current="page">小遊戲</summary><div class="site-nav-dropdown-menu"><a href="card.html">抽卡</a><a href="claw-machine.html">夾娃娃機</a><a href="music.html" aria-current="page">戳戳苔蘚</a><a href="scratch-card.html">刮刮卡</a></div></details>
+        <details class="site-nav-dropdown"><summary>卡牌介紹</summary><div class="site-nav-dropdown-menu"><a href="mosses.html">苔蘚</a><a href="stones.html">石頭</a><a href="bottles.html">生態瓶</a></div></details>
+        <details class="site-nav-dropdown"><summary>周邊商品</summary><div class="site-nav-dropdown-menu"><a href="moss-quote-stickers.html">苔語錄轉印貼</a><a href="peel-apart-film.html">撕拉片</a><a href="mini-acrylic-stands.html">微型壓克力立牌</a></div></details>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScPlVTDFU1BDgGsDgrwwrhk2zvsQZh9mWgti9lh9Jztb2N6VA/viewform?usp=header">回饋表單</a>
+        <a href="about.html">About</a>
+      </div></nav></header><main class="music-layout"><section class="sound-column" aria-label="音效調整"><div class="music-intro"><h1 data-html-import-id="html-import-1" data-template-id="h1-0" class="canva-text" style="color: rgb(47, 74, 42); font-weight: 600; font-size: 20px;">戳戳苔蘚</h1>
+<p class="sub canva-text" data-html-import-id="html-import-2" data-template-id="p-1" style="color: rgb(86, 122, 78); font-size: 13px;">戳戳、拖曳拉伸苔蘚，聽它 QQ 彈回來</p></div><div class="panel" data-html-import-id="html-import-12">
   <div class="row canva-container" data-html-import-id="html-import-13" data-template-id="div-3" style="color: rgb(57, 90, 50); font-size: 12px;"><span data-html-import-id="html-import-14" data-template-id="span-4" class="canva-text" style="color: rgb(57, 90, 50);">音量</span><input id="volume" type="range" min="0" max="150" value="100" data-html-import-id="html-import-15" data-template-id="input-5" class="canva-input" style="background: rgb(255, 255, 255);"><output id="volumeValue">100%</output></div>
   <div class="row canva-container" data-html-import-id="html-import-16" data-template-id="div-6" style="color: rgb(57, 90, 50); font-size: 12px;"><span data-html-import-id="html-import-17" data-template-id="span-7" class="canva-text" style="color: rgb(57, 90, 50);">黏稠</span><input id="goo" type="range" min="0" max="100" value="55" data-html-import-id="html-import-18" data-template-id="input-8" class="canva-input" style="background: rgb(255, 255, 255);"><output id="gooValue">55%</output></div>
   <div class="row canva-container" data-html-import-id="html-import-19" data-template-id="div-9" style="color: rgb(57, 90, 50); font-size: 12px;"><span data-html-import-id="html-import-20" data-template-id="span-10" class="canva-text" style="color: rgb(57, 90, 50);">彈跳</span><input id="boing" type="range" min="0" max="100" value="45" data-html-import-id="html-import-21" data-template-id="input-11" class="canva-input" style="background: rgb(255, 255, 255);"><output id="boingValue">45%</output></div>
@@ -167,21 +165,6 @@
     <path d="M139,145 C130,137 157,135 165,143 C161,157 155,172 149,184 C145,170 140,157 139,145 Z" fill="#fdf6d5" stroke="#4a3323" stroke-width="7" stroke-linejoin="round" data-html-import-id="html-import-10"></path>
   </svg>
 </div><p class="hint canva-text" data-html-import-id="html-import-11" data-template-id="p-2" style="color: rgb(74, 107, 66); font-size: 12px;">按住拖曳拉伸苔蘚，放開聽它 QQ 彈回來</p></section></main>
-<canvas id="fullGardenCanvas" aria-label="全頁苔蘚繪畫畫布"></canvas>
-<canvas id="grassBrushCursor" aria-hidden="true"></canvas>
-<button id="brushFab" type="button" aria-label="開啟苔蘚筆刷工具" aria-expanded="false" aria-controls="brushMenu"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M29.5 7.5 40.5 18.5 23 36 12 25z" fill="#7ea65d" stroke="#4a3323" stroke-width="3" stroke-linejoin="round"/><path d="m12 25-4 13 13-4" fill="#e7cf82" stroke="#4a3323" stroke-width="3" stroke-linejoin="round"/><path d="m31 9 8 8" fill="none" stroke="#fff6cf" stroke-width="2.5" stroke-linecap="round"/><path d="m8 38 7-7" fill="none" stroke="#a87b48" stroke-width="2" stroke-linecap="round"/></svg></button>
-<div id="brushMenu" aria-label="苔蘚筆刷控制">
-  <div class="brush-menu-title">苔蘚植物畫筆</div>
-  <p class="brush-menu-hint">開啟畫筆後，在整個頁面拖曳種植。畫好的路徑會自動保存在此瀏覽器。</p>
-  <label class="brush-size-row" for="brushSize"><span>筆刷大小</span><input id="brushSize" type="range" min="35" max="150" value="76"><output id="brushSizeValue">76</output></label>
-<div class="scratch-progress" aria-label="刮刮樂進度"><div class="scratch-progress-head"><span>刮開頁面</span><b id="scratchPercent">0%</b></div><div class="scratch-track"><span id="scratchBar"></span></div><small>達到 70% 就會揭曉綠化小卡</small></div>
-  <div class="brush-menu-actions"><button id="paintToggle" type="button" aria-pressed="false">開始種植</button><button id="savePaths" type="button">儲存路徑</button><button id="exportMoss" type="button">匯出 PNG</button><button id="clearGarden" type="button">清空</button></div>
-  <div id="paintStatus" class="brush-status" aria-live="polite">已準備好你的苔蘚畫筆</div>
-</div>
-<section id="scratchReveal" class="scratch-reveal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="prizeTitle">
-  <svg class="crack-lines" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M500 500 410 420 355 320 280 250 210 120M410 420 300 450 185 420 95 350M355 320 380 210 350 110M500 500 590 420 650 320 735 260 800 150M590 420 700 450 820 420 910 350M650 320 625 210 670 100M500 500 430 600 370 710 280 790 220 900M430 600 320 620 210 680 110 660M500 500 570 600 640 710 730 790 790 900M570 600 680 620 790 680 900 650"/><path d="M500 500 470 360 500 250 460 150M500 500 530 360 500 250 550 130M500 500 400 520 300 540 200 510M500 500 600 520 710 540 820 500"/></svg>
-  <article class="prize-card"><div class="prize-kicker">MOSS MICROSCAPE · SCRATCH REWARD</div><div id="prizeTier" class="prize-tier">A 賞</div><div id="prizeArt" class="prize-art"></div><h2 id="prizeTitle">恭喜中獎！</h2><p id="prizeDescription" class="prize-description"></p><div class="prize-actions"><a id="prizeLink" href="index.html#moss-coins">前往看看</a><button id="prizeClose" type="button">稍後再逛</button></div><button id="prizeAgain" class="prize-again" type="button">再刮一次</button></article>
-</section>
 <script data-html-import-id="html-import-27">
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let ctx = null;
@@ -556,10 +539,20 @@ document.getElementById('downloadBtn').addEventListener('click', renderAndDownlo
 
 
 <script src="/_sdk/da84da91ddc761f8.editing_sdk.js" integrity="sha512-+i8UqZoLJafKFo2hLASVxyPgXjPGDHqTbMKFge2vXfp6axm9knghh+474gc250CGH9YxpI5zViZ0NNqgNphvVg=="></script><script>
+const soundSettingsKey = 'mosspace-music-sound-settings-v1';
+function saveSoundSettings() {
+  const settings = {};
+  ['goo', 'cute', 'boing', 'volume', 'grass', 'bubbles', 'echo', 'tone'].forEach((id) => {
+    const input = document.getElementById(id);
+    if (input) settings[id] = Number(input.value);
+  });
+  try { localStorage.setItem(soundSettingsKey, JSON.stringify(settings)); } catch (_) {}
+}
 const liveInputs = document.querySelectorAll('.panel input[type="range"]');
 liveInputs.forEach((input) => input.addEventListener('input', () => {
   const output = document.getElementById(input.id + 'Value');
   if (output) output.value = input.value + '%';
+  saveSoundSettings();
 }));
 const soundPresets = {
   dreamy: { goo: 65, cute: 68, boing: 35, grass: 25, bubbles: 62, echo: 58, tone: 72 },
@@ -570,122 +563,8 @@ document.querySelectorAll('[data-preset]').forEach((button) => button.addEventLi
   Object.entries(soundPresets[button.dataset.preset]).forEach(([id, value]) => {
     const input = document.getElementById(id); input.value = value; input.dispatchEvent(new Event('input', { bubbles: true }));
   });
+  saveSoundSettings();
   document.querySelectorAll('[data-preset]').forEach((item) => item.classList.toggle('selected', item === button));
 }));
-const canvas = document.getElementById('fullGardenCanvas');
-const garden = canvas.getContext('2d');
-const cursorCanvas = document.getElementById('grassBrushCursor');
-const cursorCtx = cursorCanvas.getContext('2d');
-const paintToggle = document.getElementById('paintToggle');
-const brushFab = document.getElementById('brushFab');
-const brushMenu = document.getElementById('brushMenu');
-const brushSize = document.getElementById('brushSize');
-const brushSizeValue = document.getElementById('brushSizeValue');
-let lastBrushSoundAt = 0;
-const paintStatus = document.getElementById('paintStatus');
-const paintKey = 'moss-microscape-grass-paths-v1';
-let painting = false;
-let drawing = false;
-let lastPoint = null;
-let stamps = [];
-function seededRandom(seed) {
-  let value = seed >>> 0 || 1;
-  return () => { value ^= value << 13; value ^= value >>> 17; value ^= value << 5; return (value >>> 0) / 4294967296; };
-}
-function drawGrassStamp(ctx, stamp) {
-  const random = seededRandom(stamp.seed);
-  ctx.save(); ctx.translate(stamp.x, stamp.y); ctx.rotate(stamp.angle || 0); ctx.scale(stamp.scale, stamp.scale);
-  const ground = ctx.createRadialGradient(0, 5, 1, 0, 7, 39);
-  ground.addColorStop(0, 'rgba(68,112,48,.42)'); ground.addColorStop(.65, 'rgba(93,143,58,.28)'); ground.addColorStop(1, 'rgba(111,158,71,0)');
-  ctx.fillStyle = ground; ctx.beginPath(); ctx.ellipse(0, 7, 38, 9, 0, 0, Math.PI * 2); ctx.fill();
-  const greens = ['#315b2d','#3f7132','#54883b','#6d9c47','#86b455','#a6ca69','#c0d87c'];
-  for (let i = 0; i < 88; i++) {
-    const x = (random() - .5) * 72; const height = 8 + random() * 39; const lean = (random() - .5) * 21;
-    ctx.beginPath(); ctx.moveTo(x, 9 + random() * 2);
-    ctx.quadraticCurveTo(x + lean * .4, 5 - height * .48, x + lean, 5 - height);
-    ctx.strokeStyle = greens[Math.floor(random() * greens.length)]; ctx.globalAlpha = .48 + random() * .48;
-    ctx.lineWidth = .45 + random() * 1.2; ctx.lineCap = 'round'; ctx.stroke();
-  }
-  for (let i = 0; i < 18; i++) {
-    const x = (random() - .5) * 67; const y = -2 + random() * 11; const r = .6 + random() * 1.3;
-    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = greens[Math.floor(random() * greens.length)]; ctx.globalAlpha = .6; ctx.fill();
-  }
-  ctx.restore();
-}
-function drawCursorBrush() {
-  cursorCanvas.width = 184; cursorCanvas.height = 124; cursorCtx.setTransform(2, 0, 0, 2, 0, 0);
-  const size = Number(brushSize.value);
-  cursorCanvas.style.width = (size + 16) + 'px'; cursorCanvas.style.height = Math.round((size + 16) * .68) + 'px';
-  drawGrassStamp(cursorCtx, { x: 46, y: 46, scale: size / 92, angle: 0, seed: 8021 });
-}
-function setPaintMode(enabled) {
-  painting = enabled; document.body.classList.toggle('painting', painting);
-  paintToggle.setAttribute('aria-pressed', String(painting)); paintToggle.textContent = painting ? '完成種植' : '開始種植';
-  paintStatus.textContent = painting ? '畫筆已啟動：在頁面任意位置拖曳種植' : '已準備好你的苔蘚畫筆';
-}
-function saveLocalPaths() {
-  try { localStorage.setItem(paintKey, JSON.stringify({ version: 1, stamps, sessionId: scratchSessionId, rewardClaimed })); }
-  catch (error) { paintStatus.textContent = '瀏覽器儲存空間不足，請下載路徑檔保存'; }
-}
-function syncCanvasSize() {
-  const width = Math.max(document.documentElement.clientWidth, document.documentElement.scrollWidth, window.innerWidth);
-  const height = Math.max(document.body.scrollHeight, document.documentElement.clientHeight, window.innerHeight);
-  const dpr = Math.max(1, window.devicePixelRatio || 1);
-  canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
-  canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr); garden.setTransform(dpr, 0, 0, dpr, 0, 0);
-  stamps.forEach((stamp) => drawGrassStamp(garden, stamp));
-}
-function pagePoint(event) {
-  const rect = canvas.getBoundingClientRect(); return { x: event.clientX - rect.left, y: event.clientY - rect.top };
-}
-function playBrushSound() {
-  const nowMs = performance.now(); if (nowMs - lastBrushSoundAt < 190) return; lastBrushSoundAt = nowMs;
-  const v = getSliderValues(); if (v.volume <= 0) return;
-  const c = ensureCtx(); const output = createOutput(c, v.volume, v.echo, v.tone); const now = c.currentTime;
-  playGrassLayer(c, output, now, v.grass, v.tone);
-  playBubbleLayer(c, output, now + 0.035, v.bubbles * 0.72, v.tone);
-  playStickyLayer(c, output, now + 0.02, v.goo * 0.55);
-  playCuteLayer(c, output, now + 0.08, v.cute * 0.3);
-}
-function stampAt(point) {
-  const direction = lastPoint ? Math.max(-.24, Math.min(.24, (point.x - lastPoint.x) / 120)) : 0;
-  const stamp = { x: point.x, y: point.y, size: Number(brushSize.value), angle: direction, scale: (Number(brushSize.value) / 76) * (.72 + Math.random() * .55), seed: Math.floor(Math.random() * 2147483646) + 1 };
-  stamps.push(stamp); drawGrassStamp(garden, stamp);
-  if (stamps.length % 35 === 0) saveLocalPaths();
-}
-canvas.addEventListener('pointerdown', (event) => {
-  if (!painting) return; event.preventDefault(); canvas.setPointerCapture(event.pointerId); drawing = true; lastPoint = pagePoint(event); stampAt(lastPoint); playBrushSound();
-});
-canvas.addEventListener('pointermove', (event) => {
-  cursorCanvas.style.left = event.clientX + 'px'; cursorCanvas.style.top = event.clientY + 'px';
-  if (!drawing) return;
-  const point = pagePoint(event); const dx = point.x - lastPoint.x; const dy = point.y - lastPoint.y; const distance = Math.hypot(dx, dy); const spacing = Math.max(5, Number(brushSize.value) * .14);
-  if (distance < spacing) return;
-  const steps = Math.floor(distance / spacing);
-  for (let i = 1; i <= steps; i++) stampAt({ x: lastPoint.x + dx * i / steps, y: lastPoint.y + dy * i / steps });
-  lastPoint = point; playBrushSound();
-});
-function endStroke() { if (!drawing) return; drawing = false; lastPoint = null; saveLocalPaths(); }
-canvas.addEventListener('pointerup', endStroke); canvas.addEventListener('pointercancel', endStroke);
-brushFab.addEventListener('click', () => { const open = !brushMenu.classList.contains('open'); brushMenu.classList.toggle('open', open); brushFab.classList.toggle('open', open); brushFab.setAttribute('aria-expanded', String(open)); });
-paintToggle.addEventListener('click', () => setPaintMode(!painting));
-brushSize.addEventListener('input', () => { brushSizeValue.value = brushSize.value; drawCursorBrush(); });
-document.addEventListener('pointerdown', (event) => { if (brushMenu.classList.contains('open') && !brushMenu.contains(event.target) && !brushFab.contains(event.target)) { brushMenu.classList.remove('open'); brushFab.classList.remove('open'); brushFab.setAttribute('aria-expanded', 'false'); } });
-document.addEventListener('keydown', (event) => { if (event.key === 'Escape') { brushMenu.classList.remove('open'); brushFab.classList.remove('open'); brushFab.setAttribute('aria-expanded', 'false'); setPaintMode(false); } });
-document.getElementById('clearGarden').addEventListener('click', () => {
-  stamps = []; garden.clearRect(0, 0, canvas.width, canvas.height); try { localStorage.removeItem(paintKey); } catch {}
-  paintStatus.textContent = '苔蘚路徑已清空';
-});
-document.getElementById('savePaths').addEventListener('click', () => {
-  saveLocalPaths(); const blob = new Blob([JSON.stringify({ version: 1, width: canvas.clientWidth, height: canvas.clientHeight, stamps }, null, 2)], { type: 'application/json' });
-  const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = 'moss-garden-paths.json'; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1500);
-  paintStatus.textContent = '苔蘚路徑已下載並保存在此瀏覽器';
-});
-document.getElementById('exportMoss').addEventListener('click', () => {
-  canvas.toBlob((blob) => { if (!blob) return; const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = 'moss-garden.png'; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1500); paintStatus.textContent = '苔蘚畫布已匯出為 PNG'; }, 'image/png');
-});
-try { const stored = JSON.parse(localStorage.getItem(paintKey) || 'null'); if (stored && Array.isArray(stored.stamps)) stamps = stored.stamps; } catch { stamps = []; }
-drawCursorBrush(); syncCanvasSize(); window.addEventListener('resize', syncCanvasSize);
-brushSizeValue.value = brushSize.value;
 </script>
-<footer class="footer wrap site-footer"><span class="site-footer-brand">© 蘚・微境 / MOSSPACE<span id="year" hidden></span></span><div class="site-footer-actions"><a class="site-footer-home" href="index.html">返回主頁 ↑</a><a class="site-footer-social" href="https://www.instagram.com/mosspace1014?utm_source=ig_web_button_share_sheet&amp;cnvx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="在 Instagram 開啟 MOSSPACE"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.8" cy="6.5" r=".9" fill="currentColor" stroke="none"></circle></svg><span>Instagram</span></a></div></footer><script src="assets/js/moss-scratch.js"></script></body></html>
+<footer class="footer wrap site-footer"><span class="site-footer-brand">© 蘚・微境 / MOSSPACE<span id="year" hidden></span></span><div class="site-footer-actions"><a class="site-footer-home" href="index.html" aria-label="返回首頁"><span>HOME</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9.5 21v-6.5h5V21"/></svg></a><a class="site-footer-social" href="https://www.instagram.com/mosspace1014?utm_source=ig_web_button_share_sheet&amp;cnvx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="在 Instagram 開啟 MOSSPACE"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.8" cy="6.5" r=".9" fill="currentColor" stroke="none"></circle></svg><span>Instagram</span></a></div></footer></body></html>

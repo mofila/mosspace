@@ -6,16 +6,88 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/site-nav.css">
   <style>
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#fbfaef,#f7f5e9 68%);color:#304633;font-family:"Noto Sans TC",sans-serif;line-height:1.75}.shop-topbar{position:sticky;top:0;z-index:20;background:rgba(247,245,233,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(48,78,48,.16)}.wrap{width:min(1080px,calc(100% - 48px));margin-inline:auto}.product-main{padding:60px 0 20px}.product-kicker{color:#78915f;font:900 10px Nunito,sans-serif;letter-spacing:.18em}.product-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:23px}.product-heading h1{margin:8px 0 0;color:#304633;font-size:clamp(36px,5vw,58px);line-height:1.15;letter-spacing:-.045em}.product-heading p{max-width:410px;margin:0;color:#697865;font-size:13px;line-height:1.9}.photo-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.photo-card{overflow:hidden;padding:10px;border:1px solid rgba(99,137,79,.2);border-radius:21px;background:linear-gradient(155deg,#fffef9,#f0f3e7);box-shadow:0 14px 35px rgba(55,78,45,.07)}.photo-frame{position:relative;display:grid;place-items:center;min-height:260px;overflow:hidden;border-radius:13px;background:radial-gradient(ellipse at 50% 55%,#e6ecd9,#f9f7ed 75%)}.photo-frame img{display:block;width:100%;height:300px;object-fit:contain;color:#708267;text-align:center;font-size:12px}.photo-frame img[hidden]{display:none}.photo-placeholder{display:none;place-items:center;position:absolute;inset:0;padding:18px;color:#74846e;text-align:center;font-size:12px}.photo-placeholder.show{display:grid}.photo-caption{display:flex;justify-content:space-between;gap:10px;padding:12px 5px 3px;color:#65755f;font-size:11px}.photo-caption b{color:#40583d}.product-note{margin-top:18px;padding:13px 16px;border-left:3px solid #94b46e;background:#edf3e4;color:#65775d;font-size:12px}.product-footer{margin-top:55px}@media(max-width:800px){.photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.wrap{width:calc(100% - 30px)}.product-main{padding-top:40px}.product-heading{align-items:flex-start;flex-direction:column;gap:8px}.photo-gallery{grid-template-columns:1fr}.photo-frame img{height:340px}.product-footer{margin-top:40px}}
+    p{font-size:18px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#fbfaef,#f7f5e9 68%);color:#304633;font-family:"Noto Sans TC",sans-serif;line-height:1.75}.shop-topbar{position:sticky;top:0;z-index:20;background:rgba(247,245,233,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(48,78,48,.16)}.wrap{width:min(1080px,calc(100% - 48px));margin-inline:auto}.product-main{padding:60px 0 20px}.product-kicker{color:#78915f;font:900 10px Nunito,sans-serif;letter-spacing:.18em}.product-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:23px}.product-heading h1{margin:8px 0 0;color:#304633;font-size:clamp(36px,5vw,58px);line-height:1.15;letter-spacing:-.045em}.product-heading p{max-width:410px;margin:0;color:#697865;font-size:15px;line-height:1.9}.photo-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.photo-card{overflow:hidden;padding:10px;border:1px solid rgba(99,137,79,.2);border-radius:21px;background:linear-gradient(155deg,#fffef9,#f0f3e7);box-shadow:0 14px 35px rgba(55,78,45,.07)}.photo-frame{position:relative;display:grid;place-items:center;min-height:260px;overflow:hidden;border-radius:13px;background:radial-gradient(ellipse at 50% 55%,#e6ecd9,#f9f7ed 75%)}.photo-frame img{display:block;width:100%;height:300px;object-fit:contain;color:#708267;text-align:center;font-size:12px}.photo-frame img[hidden]{display:none}.photo-placeholder{display:none;place-items:center;position:absolute;inset:0;padding:18px;color:#74846e;text-align:center;font-size:12px}.photo-placeholder.show{display:grid}.photo-caption{display:flex;justify-content:space-between;gap:10px;padding:12px 5px 3px;color:#65755f;font-size:11px}.photo-caption b{color:#40583d}.product-note{margin-top:18px;padding:13px 16px;border-left:3px solid #94b46e;background:#edf3e4;color:#65775d;font-size:12px}.product-footer{margin-top:55px}@media(max-width:800px){.photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.wrap{width:calc(100% - 30px)}.product-main{padding-top:40px}.product-heading{align-items:flex-start;flex-direction:column;gap:8px}.photo-gallery{grid-template-columns:1fr}.photo-frame img{height:340px}.product-footer{margin-top:40px}}
+    .acrylic-carousel{position:relative;isolation:isolate;height:clamp(440px,62vw,690px);min-height:440px;overflow:hidden;border:1px solid rgba(54,74,47,.22);border-radius:28px;background:#27382a;box-shadow:0 24px 56px rgba(47,67,39,.2);touch-action:pan-y;user-select:none}.carousel-backdrop{position:absolute;z-index:-2;inset:-3%;width:106%;height:106%;object-fit:cover;filter:blur(24px) brightness(.56);transform:scale(1.04);transition:opacity .35s}.acrylic-carousel:before{position:absolute;z-index:-1;inset:0;content:"";background:linear-gradient(180deg,rgba(13,24,14,.48),transparent 25%,transparent 65%,rgba(13,24,14,.58))}.carousel-image{position:absolute;inset:0;width:100%;height:100%;padding:56px 92px 74px;object-fit:contain;filter:drop-shadow(0 12px 30px rgba(0,0,0,.34));transition:opacity .22s,transform .35s}.acrylic-carousel.is-changing .carousel-image{opacity:.3;transform:scale(.985)}.carousel-title{position:absolute;z-index:1;top:24px;left:clamp(22px,4vw,44px);color:#fff;text-shadow:0 2px 12px #0009}.carousel-title small{display:block;color:rgba(255,255,255,.8);font:900 9px Nunito,sans-serif;letter-spacing:.18em}.carousel-title strong{display:block;margin-top:2px;font-size:clamp(19px,3vw,26px);letter-spacing:.06em}.carousel-button{position:absolute;z-index:3;top:50%;display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(255,253,245,.9);box-shadow:0 6px 17px #0003;color:#47643e;font-size:24px;line-height:1;cursor:pointer;transform:translateY(-50%);transition:background .18s,color .18s,transform .18s}.carousel-button:hover{background:#60884f;color:#fff;transform:translateY(-50%) scale(1.06)}.carousel-button:focus-visible,.carousel-pause:focus-visible,.carousel-dot:focus-visible{outline:3px solid #c4df9e;outline-offset:3px}.carousel-button.previous{left:20px}.carousel-button.next{right:20px}.carousel-footer{position:absolute;z-index:2;right:clamp(18px,4vw,42px);bottom:18px;left:clamp(18px,4vw,42px);display:flex;align-items:center;justify-content:space-between;gap:14px;color:#fff}.carousel-counter{font:800 11px Nunito,sans-serif;letter-spacing:.13em;text-shadow:0 2px 8px #0009}.carousel-dots{display:flex;align-items:center;justify-content:center;gap:8px}.carousel-dot{width:8px;height:8px;padding:0;border:1px solid #fff;border-radius:50%;background:transparent;cursor:pointer;transition:width .2s,background .2s}.carousel-dot[aria-current="true"]{width:23px;border-radius:99px;background:#fff}.carousel-pause{padding:7px 11px;border:1px solid rgba(255,255,255,.55);border-radius:99px;background:rgba(17,30,19,.35);color:#fff;font:700 10px "Noto Sans TC",sans-serif;cursor:pointer}.product-footer{margin-top:48px}@media(max-width:700px){.product-main{padding-top:40px}.acrylic-carousel{height:clamp(470px,118vw,650px);min-height:470px;border-radius:22px}.carousel-image{padding:66px 54px 74px}.carousel-button{width:42px;height:42px}.carousel-button.previous{left:11px}.carousel-button.next{right:11px}.carousel-title{top:18px;left:20px}.carousel-footer{bottom:13px;left:15px;right:15px;gap:8px}.carousel-dots{gap:6px}.carousel-pause{padding:6px 8px;font-size:9px}}@media(prefers-reduced-motion:reduce){.carousel-image,.carousel-backdrop,.carousel-button,.carousel-dot{transition:none}}
   </style>
 </head>
 <body>
-  <header class="shop-topbar"><nav class="nav wrap" aria-label="主要導覽"><a class="brand" href="index.html" aria-label="蘚・微境首頁">蘚・微境 <span>/ MOSSPACE</span></a><div class="nav-links"><details class="site-nav-dropdown"><summary>卡牌介紹</summary><div class="site-nav-dropdown-menu"><a href="mosses.html">苔蘚</a><a href="stones.html">石頭</a><a href="bottles.html">生態瓶</a></div></details><a href="card.html">蘚靈石刻</a><a href="story.html">故事介紹</a><details class="site-nav-dropdown"><summary aria-current="page">周邊商品</summary><div class="site-nav-dropdown-menu"><a href="moss-quote-stickers.html">苔語錄轉印貼</a><a href="peel-apart-film.html">撕拉片</a><a href="mini-acrylic-stands.html" aria-current="page">微型壓克力立牌</a></div></details><a href="music.html">戳戳苔蘚</a><a href="about.html">About</a></div></nav></header>
-  <main class="product-main wrap"><div class="product-heading"><div><div class="product-kicker">MOSSPACE GOODS / 03</div><h1>微型壓克力立牌</h1></div><p>把蘚微境裡的小小夥伴，擺進日常的風景。以下是提供的壓克力立牌照片。</p></div>
-    <section class="photo-gallery" aria-label="微型壓克力立牌照片">
-      <article class="photo-card"><div class="photo-frame"><img src="assets/merch/IMG_6437.HEIC" alt="微型壓克力立牌實拍 1" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.classList.add('show')"><div class="photo-placeholder">此照片為 HEIC 格式，瀏覽器若無法預覽，請以支援 HEIC 的裝置開啟。</div></div><div class="photo-caption"><b>立牌實拍</b><span>PHOTO 01</span></div></article>
-      <article class="photo-card"><div class="photo-frame"><img src="assets/merch/IMG_6453.HEIC" alt="微型壓克力立牌實拍 2" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.classList.add('show')"><div class="photo-placeholder">此照片為 HEIC 格式，瀏覽器若無法預覽，請以支援 HEIC 的裝置開啟。</div></div><div class="photo-caption"><b>立牌實拍</b><span>PHOTO 02</span></div></article>
-      <article class="photo-card"><div class="photo-frame"><img src="assets/merch/IMG_6470.HEIC" alt="微型壓克力立牌實拍 3" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.classList.add('show')"><div class="photo-placeholder">此照片為 HEIC 格式，瀏覽器若無法預覽，請以支援 HEIC 的裝置開啟。</div></div><div class="photo-caption"><b>立牌實拍</b><span>PHOTO 03</span></div></article>
-    </section><div class="product-note">商品尺寸、款式與其他資訊待補充。</div></main>
-  <footer class="footer wrap site-footer product-footer"><span class="site-footer-brand">© 蘚・微境 / MOSSPACE</span><div class="site-footer-actions"><a class="site-footer-home" href="index.html">返回主頁 ↑</a><a class="site-footer-social" href="https://www.instagram.com/mosspace1014?utm_source=ig_web_button_share_sheet&amp;cnvx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="在 Instagram 開啟 MOSSPACE"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="18" cy="6" r=".8" fill="currentColor" stroke="none"></circle></svg>Instagram</a></div></footer>
+  <header class="shop-topbar"><nav class="nav wrap" aria-label="主要導覽"><a class="brand" href="index.html" aria-label="蘚・微境首頁">蘚・微境 <span>/ MOSSPACE</span></a><div class="nav-links">
+        <a href="story.html">故事介紹</a>
+        <details class="site-nav-dropdown"><summary>小遊戲</summary><div class="site-nav-dropdown-menu"><a href="card.html">抽卡</a><a href="claw-machine.html">夾娃娃機</a><a href="music.html">戳戳苔蘚</a><a href="scratch-card.html">刮刮卡</a></div></details>
+        <details class="site-nav-dropdown"><summary>卡牌介紹</summary><div class="site-nav-dropdown-menu"><a href="mosses.html">苔蘚</a><a href="stones.html">石頭</a><a href="bottles.html">生態瓶</a></div></details>
+        <details class="site-nav-dropdown"><summary aria-current="page">周邊商品</summary><div class="site-nav-dropdown-menu"><a href="moss-quote-stickers.html">苔語錄轉印貼</a><a href="peel-apart-film.html">撕拉片</a><a href="mini-acrylic-stands.html" aria-current="page">微型壓克力立牌</a></div></details>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScPlVTDFU1BDgGsDgrwwrhk2zvsQZh9mWgti9lh9Jztb2N6VA/viewform?usp=header">回饋表單</a>
+        <a href="about.html">About</a>
+      </div></nav></header>
+  <main class="product-main wrap"><div class="product-heading"><div><div class="product-kicker">MOSSPACE GOODS / 03</div><h1>微型壓克力立牌</h1></div><p>把蘚微境裡的小小夥伴，擺進日常的風景。</p></div>
+    <section class="acrylic-carousel" id="acrylicCarousel" tabindex="0" role="region" aria-roledescription="輪播" aria-label="微型壓克力立牌商品照片">
+      <img class="carousel-backdrop" id="carouselBackdrop" src="assets/merch/acrylic-product-01.jpg" alt="" aria-hidden="true">
+      <img class="carousel-image" id="carouselImage" src="assets/merch/acrylic-product-01.jpg" alt="苔蘚角色微型壓克力立牌近拍，置於淺色背景" fetchpriority="high">
+      <div class="carousel-title"><small>Mini Acrylic Stand</small><strong>商品實拍圖</strong></div>
+      <button class="carousel-button previous" id="carouselPrevious" type="button" aria-label="上一張商品照片">‹</button>
+      <button class="carousel-button next" id="carouselNext" type="button" aria-label="下一張商品照片">›</button>
+      <div class="carousel-footer"><span class="carousel-counter" id="carouselCounter" aria-live="polite">01 / 03</span><div class="carousel-dots" aria-label="選擇商品照片"><button class="carousel-dot" type="button" data-slide="0" aria-label="顯示第 1 張照片" aria-current="true"></button><button class="carousel-dot" type="button" data-slide="1" aria-label="顯示第 2 張照片" aria-current="false"></button><button class="carousel-dot" type="button" data-slide="2" aria-label="顯示第 3 張照片" aria-current="false"></button></div><button class="carousel-pause" id="carouselPause" type="button" aria-pressed="false">暫停播放</button></div>
+    </section></main>
+  <footer class="footer wrap site-footer product-footer"><span class="site-footer-brand">© 蘚・微境 / MOSSPACE</span><div class="site-footer-actions"><a class="site-footer-home" href="index.html" aria-label="返回首頁"><span>HOME</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9.5 21v-6.5h5V21"/></svg></a><a class="site-footer-social" href="https://www.instagram.com/mosspace1014?utm_source=ig_web_button_share_sheet&amp;cnvx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="在 Instagram 開啟 MOSSPACE"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="18" cy="6" r=".8" fill="currentColor" stroke="none"></circle></svg>Instagram</a></div></footer>
+  <script>
+    const acrylicSlides = [
+      {src:"assets/merch/acrylic-product-01.jpg",alt:"苔蘚角色微型壓克力立牌近拍，置於淺色背景"},
+      {src:"assets/merch/acrylic-product-02.jpg",alt:"多款苔蘚角色微型壓克力立牌合照"},
+      {src:"assets/merch/acrylic-product-03.jpg",alt:"苔蘚角色微型壓克力立牌置於石縫與植物間"}
+    ];
+    const carousel=document.getElementById("acrylicCarousel");
+    const slideImage=document.getElementById("carouselImage");
+    const backdropImage=document.getElementById("carouselBackdrop");
+    const counter=document.getElementById("carouselCounter");
+    const dots=[...document.querySelectorAll(".carousel-dot")];
+    const pauseButton=document.getElementById("carouselPause");
+    let currentSlide=0;
+    let autoplayTimer=null;
+    let pausedByUser=false;
+    let pointerStartX=null;
+    const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function stopAutoplay(){clearTimeout(autoplayTimer);autoplayTimer=null}
+    function scheduleAutoplay(){
+      stopAutoplay();
+      if(reducedMotion||pausedByUser||carousel.matches(":hover")||carousel.contains(document.activeElement))return;
+      autoplayTimer=setTimeout(()=>showSlide(currentSlide+1),5200);
+    }
+    function showSlide(index){
+      currentSlide=(index+acrylicSlides.length)%acrylicSlides.length;
+      const slide=acrylicSlides[currentSlide];
+      carousel.classList.add("is-changing");
+      slideImage.src=slide.src;slideImage.alt=slide.alt;backdropImage.src=slide.src;
+      counter.textContent=`${String(currentSlide+1).padStart(2,"0")} / ${String(acrylicSlides.length).padStart(2,"0")}`;
+      dots.forEach((dot,i)=>dot.setAttribute("aria-current",String(i===currentSlide)));
+      setTimeout(()=>carousel.classList.remove("is-changing"),220);
+      scheduleAutoplay();
+    }
+    document.getElementById("carouselPrevious").addEventListener("click",()=>showSlide(currentSlide-1));
+    document.getElementById("carouselNext").addEventListener("click",()=>showSlide(currentSlide+1));
+    dots.forEach(dot=>dot.addEventListener("click",()=>showSlide(Number(dot.dataset.slide))));
+    pauseButton.addEventListener("click",()=>{
+      pausedByUser=!pausedByUser;
+      pauseButton.setAttribute("aria-pressed",String(pausedByUser));
+      pauseButton.textContent=pausedByUser?"繼續播放":"暫停播放";
+      scheduleAutoplay();
+    });
+    carousel.addEventListener("mouseenter",stopAutoplay);
+    carousel.addEventListener("mouseleave",scheduleAutoplay);
+    carousel.addEventListener("focusin",stopAutoplay);
+    carousel.addEventListener("focusout",event=>{if(!carousel.contains(event.relatedTarget))scheduleAutoplay()});
+    carousel.addEventListener("keydown",event=>{
+      if(event.key==="ArrowLeft"){event.preventDefault();showSlide(currentSlide-1)}
+      if(event.key==="ArrowRight"){event.preventDefault();showSlide(currentSlide+1)}
+    });
+    carousel.addEventListener("pointerdown",event=>{pointerStartX=event.clientX;stopAutoplay()});
+    carousel.addEventListener("pointerup",event=>{
+      if(pointerStartX===null)return;
+      const delta=event.clientX-pointerStartX;pointerStartX=null;
+      if(Math.abs(delta)>45)showSlide(currentSlide+(delta<0?1:-1));
+      else scheduleAutoplay();
+    });
+    carousel.addEventListener("pointercancel",()=>{pointerStartX=null;scheduleAutoplay()});
+    scheduleAutoplay();
+  </script>
 </body></html>

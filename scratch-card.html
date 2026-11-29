@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5e9">
+  <title>苔蘚植物畫筆刮刮卡｜蘚・微境</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site-nav.css">
+  <link rel="stylesheet" href="assets/css/minigame-typography.css">
+  <style>
+    :root{--paper:#f7f5e9;--green:#3f6546;--moss:#60884f;--ink:#304a32;--muted:#71836b;--cream:#fffdf5;--line:rgba(63,101,70,.2)}
+    *{box-sizing:border-box}
+    html{min-height:100%;scroll-behavior:smooth}
+    body{min-height:100vh;margin:0;background:radial-gradient(ellipse at 50% 0,#fbfaef 0,var(--paper) 68%);color:var(--ink);font-family:"Noto Sans TC",sans-serif;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+
+    .scratch-main{width:min(980px,calc(100% - 36px));margin:0 auto;padding:42px 0 44px;text-align:center}
+    .scratch-kicker{color:#80956e;font:900 10px Nunito,sans-serif;letter-spacing:.18em}
+    .scratch-main h1{margin:8px 0 8px;color:#304a32;font-size:clamp(28px,5vw,42px);letter-spacing:.08em}
+    .scratch-intro{max-width:650px;margin:0 auto 20px;color:#687b62;font-size:15px;line-height:1.9}
+
+    /* 苔蘚角色造型刮刮卡外容器（維持 1000:830 原圖比例） */
+    .moss-character-stage{
+      position:relative;
+      width:min(560px,100%);
+      aspect-ratio:1000/830;
+      margin:8px auto 0;
+      filter:drop-shadow(0 18px 34px rgba(58,76,42,.2));
+      user-select:none;
+    }
+
+    /* 被裁切成苔蘚雲朵輪廓的刮刮卡本體 */
+    .scratch-board{
+      position:absolute;
+      inset:0;
+      clip-path:url(#moss-character-clip);
+      -webkit-clip-path:url(#moss-character-clip);
+      background:radial-gradient(circle at 46% 38%,#c9dfb5 0%,#b7d2a1 62%,#a3c28c 100%);
+      overflow:hidden;
+    }
+
+    /* 背景光澤層 */
+    .moss-base-layer{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+      z-index:1;
+    }
+    .scratch-board-note{
+      position:relative;
+      left:auto;
+      bottom:auto;
+      transform:none;
+      margin:8px auto 0;
+      display:grid;
+      justify-items:center;
+      gap:2px;
+      width:75%;
+      color:#4c6338;
+      pointer-events:none;
+      z-index:1;
+      transition:opacity .3s ease;
+    }
+    .scratch-board-note strong{
+      font-size:clamp(15px,2.4vw,22px);
+      font-weight:900;
+      letter-spacing:.08em;
+      text-shadow:0 1px 0 rgba(255,255,245,.6);
+    }
+    .scratch-board-note small{
+      color:#5a7046;
+      font-size:clamp(11px,1.5vw,13px);
+      font-weight:700;
+    }
+
+    /* 互動種草畫布（位於五官層下方，不會遮住眼睛嘴巴） */
+    #fullGardenCanvas{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      z-index:2;
+      display:block;
+      pointer-events:auto;
+      cursor:none;
+      touch-action:none;
+    }
+
+    /* 最上層：手繪深咖啡色輪廓描邊 + 永遠露出的眼睛與嘴巴 */
+    .moss-foreground-overlay{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      z-index:4;
+      pointer-events:none;
+    }
+
+    /* 筆刷預覽游標：精準對齊滑鼠正下方 */
+    #grassBrushCursor{position:fixed;z-index:41;left:-200px;top:-200px;opacity:0;pointer-events:none;transform:translate(-50%,-72%);filter:drop-shadow(0 2px 4px rgba(35,69,28,.32));transition:opacity .12s ease}
+    body.painting.cursor-in-board #grassBrushCursor{opacity:.94}
+
+    #brushFab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:42;width:60px;height:60px;display:grid;place-items:center;border:3px solid #674a25;border-radius:50%;background:#fdf9dc;color:#674a25;box-shadow:0 4px 0 #4a3418,0 8px 18px #0003;cursor:pointer;transition:transform .2s,background .2s}
+    #brushFab:hover{background:#f5edc8;transform:translateY(-2px)}
+    #brushFab.open{transform:rotate(-8deg) scale(1.06)}
+    #brushFab svg{width:34px;height:34px;display:block}
+
+    #brushMenu{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:43;width:min(330px,calc(100vw - 28px));display:flex;flex-direction:column;gap:10px;padding:15px;border:3px solid #674a25;border-radius:20px;background:#fdf9dc;box-shadow:0 8px 24px #0003;opacity:0;transform:translateY(10px) scale(.96);transform-origin:bottom right;pointer-events:none;transition:opacity .2s,transform .2s}
+    #brushMenu.open{opacity:1;transform:none;pointer-events:auto}
+    .brush-menu-title{font-size:14px;font-weight:700;color:#594222}
+    .brush-menu-hint{margin:-5px 0 0;color:#718060;font-size:12px;line-height:1.55}
+    .brush-size-row{display:grid;grid-template-columns:64px 1fr 38px;align-items:center;gap:8px;color:#594222;font-size:11px}
+    .brush-size-row output{text-align:right;color:#718060;font-variant-numeric:tabular-nums}
+    .brush-size-row input{width:100%;accent-color:#5f884d}
+    .brush-menu-actions{display:flex;flex-wrap:wrap;gap:7px}
+    .brush-menu-actions button{border:1px solid #718b5a66;border-radius:999px;padding:8px 11px;background:#fffef3;color:#594222;font:inherit;font-size:11px;cursor:pointer}
+    .brush-menu-actions button:hover{background:#60884f;color:#fff}
+    .brush-menu-actions #clearGarden{background:#60884f;color:#fff;border-color:#60884f}
+    .brush-status{min-height:14px;color:#718060;font-size:10px}
+
+    .scratch-progress{display:grid;gap:5px;padding:9px 12px;border:1px solid rgba(99,137,79,.18);border-radius:12px;background:rgba(255,255,255,.6)}
+    .scratch-progress-head{display:flex;justify-content:space-between;color:#52684b;font-size:11px;font-weight:700}
+    .scratch-progress-head b{color:#60884f;font:900 12px Nunito,sans-serif}
+    .scratch-track{height:8px;overflow:hidden;border-radius:99px;background:#dce7d1}
+    .scratch-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#9ebf6d,#4e874e);transition:width .15s ease-out}
+    .scratch-progress small{color:#83917d;font-size:10px}
+    .scratch-main>.scratch-progress{width:min(420px,100%);margin:0 auto 12px;text-align:left}
+
+    /* A~E 賞刮刮卡中獎彈窗 */
+    #scratchReveal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:rgba(24,39,24,.78);backdrop-filter:blur(8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility .3s ease}
+    #scratchReveal.show{opacity:1;visibility:visible;pointer-events:auto}
+    .crack-lines{position:absolute;inset:0;width:100%;height:100%;stroke:rgba(235,248,220,.32);stroke-width:2.2;fill:none;pointer-events:none;opacity:0;transform:scale(.92);transition:opacity .45s ease,transform .45s cubic-bezier(.16,1,.3,1)}
+    #scratchReveal.show .crack-lines{opacity:1;transform:scale(1)}
+
+    .prize-card{position:relative;width:min(440px,100%);padding:30px 26px 24px;border:3px solid #6a874d;border-radius:26px;background:#fffdf2;color:#304a32;text-align:center;box-shadow:0 24px 60px rgba(15,28,16,.55);transform:translateY(18px) scale(.94);transition:transform .35s cubic-bezier(.18,1.25,.35,1)}
+    #scratchReveal.show .prize-card{transform:translateY(0) scale(1)}
+    .prize-kicker{color:#80956e;font:800 10px Nunito,sans-serif;letter-spacing:.16em}
+    .prize-tier{display:inline-grid;place-items:center;min-width:86px;margin:14px 0 8px;padding:7px 18px;border-radius:999px;background:#60884f;color:#fff;font-size:17px;font-weight:900;letter-spacing:.06em;box-shadow:0 4px 12px rgba(96,136,79,.3)}
+    .prize-tier[data-tier="A"]{background:linear-gradient(135deg,#d99b26,#b87414)}
+    .prize-tier[data-tier="B"]{background:linear-gradient(135deg,#5b8c4a,#3f6b33)}
+    .prize-tier[data-tier="C"]{background:linear-gradient(135deg,#669478,#48735a)}
+    .prize-tier[data-tier="D"]{background:linear-gradient(135deg,#7c9665,#5c7548)}
+    .prize-tier[data-tier="E"]{background:linear-gradient(135deg,#8fa17c,#6c7d5b)}
+
+    .prize-art{display:grid;place-items:center;min-height:96px;margin:8px auto}
+    .prize-art img{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(48,74,50,.22))}
+    .prize-drop{font-size:64px;line-height:1;filter:drop-shadow(0 6px 10px rgba(48,74,50,.18))}
+    .prize-card h2{margin:8px 0;color:#304a32;font-size:23px;font-weight:900}
+    .prize-description{margin:8px 0 20px;color:#687b62;font-size:14px;line-height:1.8}
+    .prize-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+    .prize-actions a,.prize-actions button,.prize-again{border:1.5px solid #6a874d;border-radius:999px;padding:10px 18px;background:#60884f;color:#fff;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+    .prize-actions a:hover,.prize-actions button:hover,.prize-again:hover{transform:translateY(-1px)}
+    .prize-actions button{background:#fffdf2;color:#486747}
+    .prize-again{margin-top:12px;background:transparent;color:#486747;font-size:13px;padding:8px 16px}
+
+    .scratch-footer{margin-top:0!important}
+    @media(max-width:700px){
+      .scratch-main{padding:30px 0 32px}
+      .scratch-intro{font-size:14px}
+      #grassBrushCursor{display:none}
+      #fullGardenCanvas{cursor:crosshair}
+    }
+  </style>
+</head>
+<body>
+  <header class="music-topbar">
+    <nav class="site-nav-wrap" aria-label="主要導覽">
+      <a class="site-brand" href="index.html" aria-label="蘚・微境首頁"><span>蘚・微境 <i>/ MOSSPACE</i></span></a>
+      <div class="site-nav-links">
+        <a href="story.html">故事介紹</a>
+        <details class="site-nav-dropdown"><summary aria-current="page">小遊戲</summary><div class="site-nav-dropdown-menu"><a href="card.html">抽卡</a><a href="claw-machine.html">夾娃娃機</a><a href="music.html">戳戳苔蘚</a><a href="scratch-card.html" aria-current="page">刮刮卡</a></div></details>
+        <details class="site-nav-dropdown"><summary>卡牌介紹</summary><div class="site-nav-dropdown-menu"><a href="mosses.html">苔蘚</a><a href="stones.html">石頭</a><a href="bottles.html">生態瓶</a></div></details>
+        <details class="site-nav-dropdown"><summary>周邊商品</summary><div class="site-nav-dropdown-menu"><a href="moss-quote-stickers.html">苔語錄轉印貼</a><a href="peel-apart-film.html">撕拉片</a><a href="mini-acrylic-stands.html">微型壓克力立牌</a></div></details>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScPlVTDFU1BDgGsDgrwwrhk2zvsQZh9mWgti9lh9Jztb2N6VA/viewform?usp=header">回饋表單</a>
+        <a href="about.html">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="scratch-main">
+    <div class="scratch-kicker">MOSS MICROSCAPE · SCRATCH GAME</div>
+    <h1>苔蘚刮刮卡</h1>
+    <p class="scratch-intro">拿起畫筆，幫這隻小苔蘚種上滿滿綠意！塗滿 70% 身體輪廓，就能揭曉一份蘚微境小獎勵。</p>
+
+    <div class="scratch-progress" aria-label="刮刮卡進度">
+      <div class="scratch-progress-head"><span>苔蘚覆蓋進度</span><b id="scratchPercent">0%</b></div>
+      <div class="scratch-track"><span id="scratchBar"></span></div>
+      <small>達到 70% 就會揭曉獎勵（A～E 賞）</small>
+    </div>
+
+    <!-- 隱藏的 SVG 裁切路徑定義（依照附圖苔蘚雲朵輪廓精準繪製） -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <clipPath id="moss-character-clip" clipPathUnits="objectBoundingBox">
+          <path d="M0.376,0.114
+                   C0.422,0.036 0.542,0.015 0.625,0.068
+                   C0.668,0.095 0.692,0.138 0.702,0.175
+                   C0.752,0.145 0.822,0.162 0.858,0.220
+                   C0.885,0.264 0.888,0.318 0.872,0.362
+                   C0.935,0.398 0.975,0.478 0.962,0.562
+                   C0.950,0.638 0.895,0.695 0.832,0.715
+                   C0.840,0.772 0.802,0.832 0.735,0.852
+                   C0.692,0.865 0.648,0.855 0.618,0.835
+                   C0.592,0.915 0.510,0.972 0.422,0.968
+                   C0.345,0.964 0.282,0.910 0.262,0.842
+                   C0.215,0.875 0.148,0.868 0.105,0.818
+                   C0.068,0.775 0.062,0.712 0.088,0.660
+                   C0.032,0.620 0.008,0.535 0.028,0.452
+                   C0.044,0.385 0.092,0.338 0.148,0.320
+                   C0.132,0.252 0.165,0.178 0.232,0.145
+                   C0.282,0.120 0.335,0.125 0.376,0.114 Z"/>
+        </clipPath>
+      </defs>
+    </svg>
+
+    <!-- 苔蘚造型刮刮卡主舞台 -->
+    <div class="moss-character-stage" id="mossStage">
+      <div class="scratch-board" id="scratchBoard">
+        <!-- 背景柔和光澤層 -->
+
+        <!-- 種草畫布（位於中間層 z-index: 2） -->
+        <canvas id="fullGardenCanvas" aria-label="苔蘚造型刮刮卡畫布"></canvas>
+      </div>
+
+      <!-- 最上層 (z-index: 4)：外框描邊 + 大眼睛與小嘴巴，讓表情永遠清楚露出不被苔蘚筆刷蓋住 -->
+      <svg class="moss-foreground-overlay" viewBox="0 0 1000 830" preserveAspectRatio="none" aria-hidden="true">
+        <!-- 角色外框 -->
+        <path d="M376,94.6
+                 C422,29.9 542,12.5 625,56.4
+                 C668,78.9 692,114.5 702,145.3
+                 C752,120.4 822,134.5 858,182.6
+                 C885,219.1 888,263.9 872,300.5
+                 C935,330.3 975,396.7 962,466.5
+                 C950,529.5 895,576.9 832,593.5
+                 C840,640.8 802,690.6 735,707.2
+                 C692,718.0 648,709.7 618,693.1
+                 C592,759.5 510,806.8 422,803.4
+                 C345,800.1 282,755.3 262,698.9
+                 C215,726.3 148,720.4 105,678.9
+                 C68,643.3 62,591.0 88,547.8
+                 C32,514.6 8,444.1 28,375.2
+                 C44,319.6 92,280.5 148,265.6
+                 C132,209.2 165,147.7 232,120.4
+                 C282,99.6 335,103.8 376,94.6 Z"
+              fill="none"
+              stroke="#5a4225"
+              stroke-width="19"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+
+        <!-- 左眼（永遠置頂不被苔蘚蓋住） -->
+        <g transform="translate(362, 336)">
+          <circle cx="0" cy="0" r="64" fill="#fbfae6" stroke="#5a4225" stroke-width="14"/>
+          <circle cx="-4" cy="4" r="9.5" fill="#5a4225"/>
+        </g>
+
+        <!-- 右眼（永遠置頂不被苔蘚蓋住） -->
+        <g transform="translate(658, 304)">
+          <circle cx="0" cy="0" r="64" fill="#fbfae6" stroke="#5a4225" stroke-width="14"/>
+          <circle cx="-4" cy="2" r="9.5" fill="#5a4225"/>
+        </g>
+
+        <!-- 可愛小嘴巴（永遠置頂不被苔蘚蓋住） -->
+        <path d="M498,468 L552,446 C552,492 544,536 525,552 C508,536 500,498 498,468 Z"
+              fill="#fbfae6" stroke="#5a4225" stroke-width="14" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <div class="scratch-board-note" id="boardNote">
+          <strong>在苔蘚身上種下一座小花園</strong>
+          <small>拖曳畫筆幫我穿上毛茸茸的綠衣吧！</small>
+        </div>
+    <canvas id="grassBrushCursor" aria-hidden="true"></canvas>
+
+    <button id="brushFab" type="button" aria-label="開啟苔蘚畫筆工具" aria-expanded="false" aria-controls="brushMenu">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M29.5 7.5 40.5 18.5 23 36 12 25z" fill="#7ea65d" stroke="#4a3323" stroke-width="3" stroke-linejoin="round"/>
+        <path d="m12 25-4 13 13-4" fill="#e7cf82" stroke="#4a3323" stroke-width="3" stroke-linejoin="round"/>
+        <path d="m31 9 8 8" fill="none" stroke="#fff6cf" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="m8 38 7-7" fill="none" stroke="#a87b48" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <div id="brushMenu" aria-label="苔蘚畫筆控制">
+      <div class="brush-menu-title">苔蘚植物畫筆</div>
+      <p class="brush-menu-hint">直接在苔蘚身上拖曳刮畫；可在此調整筆刷大小或清空畫布。</p>
+      <label class="brush-size-row" for="brushSize">
+        <span>筆刷大小</span>
+        <input id="brushSize" type="range" min="35" max="150" value="84">
+        <output id="brushSizeValue">84</output>
+      </label>
+      <div class="brush-menu-actions">
+        <button id="clearGarden" type="button">清空畫布</button>
+        <button id="savePaths" type="button">下載路徑</button>
+        <button id="exportMoss" type="button">匯出 PNG</button>
+      </div>
+      <div id="paintStatus" class="brush-status" aria-live="polite">已準備好你的苔蘚造型刮刮卡</div>
+    </div>
+
+    <!-- A~E 賞刮刮卡中獎彈窗 -->
+    <section id="scratchReveal" class="scratch-reveal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="prizeTitle">
+      <svg class="crack-lines" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M500 500 410 420 355 320 280 250 210 120M410 420 300 450 185 420 95 350M355 320 380 210 350 110M500 500 590 420 650 320 735 260 800 150M590 420 700 450 820 420 910 350M650 320 625 210 670 100M500 500 430 600 370 710 280 790 220 900M430 600 320 620 210 680 110 660M500 500 570 600 640 710 730 790 790 900M570 600 680 620 790 680 900 650"/>
+        <path d="M500 500 470 360 500 250 460 150M500 500 530 360 500 250 550 130M500 500 400 520 300 540 200 510M500 500 600 520 710 540 820 500"/>
+      </svg>
+      <article class="prize-card">
+        <div class="prize-kicker">MOSS MICROSCAPE · SCRATCH REWARD</div>
+        <div id="prizeTier" class="prize-tier" data-tier="A">A 賞</div>
+        <div id="prizeArt" class="prize-art"></div>
+        <h2 id="prizeTitle">恭喜中獎！</h2>
+        <p id="prizeDescription" class="prize-description"></p>
+        <div class="prize-actions">
+          <a id="prizeLink" href="bottles.html">前往看看</a>
+          <button id="prizeClose" type="button">繼續欣賞花園</button>
+        </div>
+        <button id="prizeAgain" class="prize-again" type="button">換下一張刮刮卡</button>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer wrap site-footer scratch-footer">
+    <span class="site-footer-brand">© 蘚・微境 / MOSSPACE<span id="year" hidden></span></span>
+    <div class="site-footer-actions">
+      <a class="site-footer-home" href="index.html" aria-label="返回首頁"><span>HOME</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9.5 21v-6.5h5V21"/></svg></a>
+      <a class="site-footer-social" href="https://www.instagram.com/mosspace1014?utm_source=ig_web_button_share_sheet&amp;cnvx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="在 Instagram 開啟 MOSSPACE"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.8" cy="6.5" r=".9" fill="currentColor" stroke="none"></circle></svg><span>Instagram</span></a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const board = document.getElementById('scratchBoard');
+      const boardNote = document.getElementById('boardNote');
+      const canvas = document.getElementById('fullGardenCanvas');
+      const garden = canvas.getContext('2d');
+      const cursorCanvas = document.getElementById('grassBrushCursor');
+      const cursorCtx = cursorCanvas.getContext('2d');
+
+      const brushFab = document.getElementById('brushFab');
+      const brushMenu = document.getElementById('brushMenu');
+      const brushSize = document.getElementById('brushSize');
+      const brushSizeValue = document.getElementById('brushSizeValue');
+      const paintStatus = document.getElementById('paintStatus');
+
+      const scratchPercentEl = document.getElementById('scratchPercent');
+      const scratchBarEl = document.getElementById('scratchBar');
+      const revealModal = document.getElementById('scratchReveal');
+      const prizeTierEl = document.getElementById('prizeTier');
+      const prizeArtEl = document.getElementById('prizeArt');
+      const prizeTitleEl = document.getElementById('prizeTitle');
+      const prizeDescEl = document.getElementById('prizeDescription');
+      const prizeLinkEl = document.getElementById('prizeLink');
+
+      // 離屏低解析遮罩畫布：只計算「苔蘚身體（扣除眼睛與嘴巴）」的有效覆蓋百分比
+      const maskCanvas = document.createElement('canvas');
+      const maskCtx = maskCanvas.getContext('2d', { willReadFrequently: true });
+      const MASK_W = 200;
+      const MASK_H = 166;
+      maskCanvas.width = MASK_W;
+      maskCanvas.height = MASK_H;
+
+      const mossMaskPath = new Path2D(
+        'M376,94.6 C422,29.9 542,12.5 625,56.4 C668,78.9 692,114.5 702,145.3 ' +
+        'C752,120.4 822,134.5 858,182.6 C885,219.1 888,263.9 872,300.5 ' +
+        'C935,330.3 975,396.7 962,466.5 C950,529.5 895,576.9 832,593.5 ' +
+        'C840,640.8 802,690.6 735,707.2 C692,718.0 648,709.7 618,693.1 ' +
+        'C592,759.5 510,806.8 422,803.4 C345,800.1 282,755.3 262,698.9 ' +
+        'C215,726.3 148,720.4 105,678.9 C68,643.3 62,591.0 88,547.8 ' +
+        'C32,514.6 8,444.1 28,375.2 C44,319.6 92,280.5 148,265.6 ' +
+        'C132,209.2 165,147.7 232,120.4 C282,99.6 335,103.8 376,94.6 Z'
+      );
+
+      // 扣除五官的挖空路徑（在 1000x830 座標系下）
+      function punchFaceHoles(ctx) {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = '#000';
+        // 左眼外圈
+        ctx.beginPath();
+        ctx.arc(362, 336, 71, 0, Math.PI * 2);
+        ctx.fill();
+        // 右眼外圈
+        ctx.beginPath();
+        ctx.arc(658, 304, 71, 0, Math.PI * 2);
+        ctx.fill();
+        // 嘴巴外圈
+        ctx.beginPath();
+        ctx.moveTo(492, 462);
+        ctx.lineTo(558, 438);
+        ctx.quadraticCurveTo(560, 520, 525, 560);
+        ctx.quadraticCurveTo(492, 520, 492, 462);
+        ctx.fill();
+        ctx.globalCompositeOperation = 'source-over';
+      }
+
+      let validInsidePixels = 1;
+      (function initValidArea() {
+        maskCtx.save();
+        maskCtx.scale(MASK_W / 1000, MASK_H / 830);
+        maskCtx.fillStyle = '#000';
+        maskCtx.fill(mossMaskPath);
+        punchFaceHoles(maskCtx);
+        maskCtx.restore();
+
+        const imgData = maskCtx.getImageData(0, 0, MASK_W, MASK_H).data;
+        let count = 0;
+        for (let i = 3; i < imgData.length; i += 4) {
+          if (imgData[i] > 128) count++;
+        }
+        validInsidePixels = Math.max(1, count);
+        maskCtx.clearRect(0, 0, MASK_W, MASK_H);
+      })();
+
+      function applyMaskClip() {
+        maskCtx.save();
+        maskCtx.scale(MASK_W / 1000, MASK_H / 830);
+        maskCtx.clip(mossMaskPath);
+      }
+
+      const paintKey = 'moss-microscape-character-scratch-v4';
+      document.body.classList.add('painting');
+
+      let drawing = false;
+      let lastPoint = null;
+      let stamps = [];
+      let rewardRevealed = false;
+      let lastBrushSoundAt = 0;
+
+      // A、B、C、D、E 賞獎勵設定
+      const PRIZES = [
+        {
+          tier: 'A',
+          label: 'A 賞',
+          weight: 10,
+          icon: '🫙',
+          title: '傳說生態瓶・彈珠汽水瓶微景',
+          desc: '太幸運了！你喚醒了沉睡在微境深處的稀有透明瓶器，快去生態瓶圖鑑看看它的秘密吧！',
+          linkText: '前往生態瓶圖鑑',
+          linkHref: 'bottles.html'
+        },
+        {
+          tier: 'B',
+          label: 'B 賞',
+          weight: 18,
+          icon: '🌿',
+          title: '稀有蕨類・松蘿鳳梨小精靈',
+          desc: '空氣中飄來濕潤的森林氣息，你獲得了會隨微風輕輕搖擺的松蘿鳳梨專屬祝福！',
+          linkText: '查看苔蘚圖鑑',
+          linkHref: 'mosses.html'
+        },
+        {
+          tier: 'C',
+          label: 'C 賞',
+          weight: 22,
+          icon: '🪨',
+          title: '微境造景石・青苔溪流石',
+          desc: '一顆溫潤的溪流石從苔蘚叢中探出頭來，最適合用來打造你的專屬迷你小花園。',
+          linkText: '前往石頭圖鑑',
+          linkHref: 'stones.html'
+        },
+        {
+          tier: 'D',
+          label: 'D 賞',
+          weight: 25,
+          icon: '🎞️',
+          title: '微光紀念・限定撕拉片相紙',
+          desc: '你記錄下了這片綠意盎然的瞬間！來看看把微境風景定格在掌心的周邊設計吧。',
+          linkText: '看看撕拉片周邊',
+          linkHref: 'peel-apart-film.html'
+        },
+        {
+          tier: 'E',
+          label: 'E 賞',
+          weight: 25,
+          icon: '💧',
+          title: '晨露補給・滿滿苔蘚元氣幣',
+          desc: '清晨的露水滋潤了整片苔原！帶著這份元氣繼續探索《蘚・微境》的每一個角落吧。',
+          linkText: '去戳戳苔蘚放鬆',
+          linkHref: 'music.html'
+        }
+      ];
+
+      function drawWeightedPrize() {
+        const total = PRIZES.reduce((sum, item) => sum + item.weight, 0);
+        let roll = Math.random() * total;
+        for (const prize of PRIZES) {
+          if (roll < prize.weight) return prize;
+          roll -= prize.weight;
+        }
+        return PRIZES[PRIZES.length - 1];
+      }
+
+      function showPrizeModal(forcedPrize) {
+        const prize = forcedPrize || drawWeightedPrize();
+        prizeTierEl.textContent = prize.label;
+        prizeTierEl.dataset.tier = prize.tier;
+        prizeArtEl.innerHTML = `<div class="prize-drop" aria-hidden="true">${prize.icon}</div>`;
+        prizeTitleEl.textContent = prize.title;
+        prizeDescEl.textContent = prize.desc;
+        prizeLinkEl.textContent = prize.linkText;
+        prizeLinkEl.href = prize.linkHref;
+
+        revealModal.classList.add('show');
+        revealModal.setAttribute('aria-hidden', 'false');
+        paintStatus.textContent = `已達 70%！獲得「${prize.label}：${prize.title}」`;
+      }
+
+      function closePrizeModal() {
+        revealModal.classList.remove('show');
+        revealModal.setAttribute('aria-hidden', 'true');
+      }
+
+      function seededRandom(seed) {
+        let value = seed >>> 0 || 1;
+        return () => {
+          value ^= value << 13;
+          value ^= value >>> 17;
+          value ^= value << 5;
+          return (value >>> 0) / 4294967296;
+        };
+      }
+
+      // 高解析度細膩苔蘚筆刷繪製
+      function drawGrassStamp(ctx, stamp) {
+        const random = seededRandom(stamp.seed);
+        ctx.save();
+        ctx.translate(stamp.x, stamp.y);
+        ctx.rotate(stamp.angle || 0);
+        ctx.scale(stamp.scale, stamp.scale);
+
+        const ground = ctx.createRadialGradient(0, 4, 1, 0, 5, 40);
+        ground.addColorStop(0, 'rgba(56, 98, 39, .50)');
+        ground.addColorStop(0.55, 'rgba(84, 134, 52, .34)');
+        ground.addColorStop(1, 'rgba(111, 158, 71, 0)');
+        ctx.fillStyle = ground;
+        ctx.beginPath();
+        ctx.ellipse(0, 5, 38, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const greens = ['#2a5226', '#38682d', '#4c8036', '#649642', '#7ead4f', '#9ec562', '#bdd876'];
+
+        for (let i = 0; i < 135; i++) {
+          const x = (random() - 0.5) * 70;
+          const baseY = 6 + (random() - 0.5) * 6;
+          const height = 7 + random() * 34;
+          const lean = (random() - 0.5) * 20;
+          ctx.beginPath();
+          ctx.moveTo(x, baseY);
+          ctx.quadraticCurveTo(x + lean * 0.42, baseY - height * 0.52, x + lean, baseY - height);
+          ctx.strokeStyle = greens[Math.floor(random() * greens.length)];
+          ctx.globalAlpha = 0.55 + random() * 0.42;
+          ctx.lineWidth = 0.55 + random() * 0.95;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        }
+
+        for (let i = 0; i < 26; i++) {
+          const x = (random() - 0.5) * 64;
+          const y = -6 + random() * 14;
+          const r = 0.65 + random() * 1.15;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fillStyle = random() > 0.35 ? greens[Math.floor(random() * greens.length)] : '#e4f09c';
+          ctx.globalAlpha = 0.72;
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      // 在苔蘚身體遮罩內同步塗色（並排除五官區域），精準計算覆蓋率
+      function markMaskStamp(stamp) {
+        const w = canvas.clientWidth || board.clientWidth || 1;
+        const h = canvas.clientHeight || board.clientHeight || 1;
+        const mx = (stamp.x / w) * 1000;
+        const my = (stamp.y / h) * 830;
+        const rx = ((42 * stamp.scale) / w) * 1000;
+        const ry = ((30 * stamp.scale) / h) * 830;
+
+        applyMaskClip();
+        maskCtx.fillStyle = '#000';
+        maskCtx.beginPath();
+        maskCtx.ellipse(mx, my - ry * 0.25, Math.max(8, rx), Math.max(8, ry), 0, 0, Math.PI * 2);
+        maskCtx.fill();
+        punchFaceHoles(maskCtx);
+        maskCtx.restore();
+      }
+
+      function updateScratchProgress(triggerModal = true) {
+        const data = maskCtx.getImageData(0, 0, MASK_W, MASK_H).data;
+        let covered = 0;
+        for (let i = 3; i < data.length; i += 4) {
+          if (data[i] > 128) covered++;
+        }
+        const pct = Math.min(100, Math.round((covered / validInsidePixels) * 100));
+        scratchPercentEl.textContent = pct + '%';
+        scratchBarEl.style.width = pct + '%';
+        if (triggerModal && pct >= 70 && !rewardRevealed) {
+          rewardRevealed = true;
+          setTimeout(() => showPrizeModal(), 260);
+        }
+        return pct;
+      }
+
+      // 繪製高解析游標筆刷，與滑鼠指標尖端完全重疊
+      function drawCursorBrush() {
+        const size = Number(brushSize.value);
+        const cssW = Math.round(size * 1.15);
+        const cssH = Math.round(size * 0.85);
+        const dpr = 3;
+
+        cursorCanvas.width = cssW * dpr;
+        cursorCanvas.height = cssH * dpr;
+        cursorCanvas.style.width = cssW + 'px';
+        cursorCanvas.style.height = cssH + 'px';
+
+        cursorCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cursorCtx.clearRect(0, 0, cssW, cssH);
+
+        const visualScale = (size / 76) * 0.86 * 0.8;
+        drawGrassStamp(cursorCtx, {
+          x: cssW * 0.5,
+          y: cssH * 0.72,
+          scale: visualScale,
+          angle: 0,
+          seed: 8021
+        });
+      }
+
+      function saveLocalPaths() {
+        try {
+          localStorage.setItem(paintKey, JSON.stringify({
+            version: 4,
+            baseW: canvas.clientWidth,
+            baseH: canvas.clientHeight,
+            stamps,
+            rewardRevealed
+          }));
+        } catch (error) {
+          paintStatus.textContent = '瀏覽器儲存空間不足，請下載路徑檔保存';
+        }
+      }
+
+      function rebuildCanvasAndMask(triggerModal = false) {
+        garden.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+        maskCtx.clearRect(0, 0, MASK_W, MASK_H);
+        stamps.forEach((stamp) => {
+          drawGrassStamp(garden, stamp);
+          markMaskStamp(stamp);
+        });
+        updateScratchProgress(triggerModal);
+      }
+
+      function syncCanvasSize() {
+        const width = board.clientWidth;
+        const height = board.clientHeight;
+        if (!width || !height) return;
+        const dpr = Math.min(3, Math.max(2.5, (window.devicePixelRatio || 1) * 1.75));
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        garden.setTransform(dpr, 0, 0, dpr, 0, 0);
+        garden.imageSmoothingEnabled = true;
+        garden.imageSmoothingQuality = 'high';
+        rebuildCanvasAndMask(false);
+      }
+
+      function pagePoint(event) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: event.clientX - rect.left,
+          y: event.clientY - rect.top
+        };
+      }
+
+      const scratchAudioKey = 'mosspace-music-sound-settings-v1';
+      let scratchAudioContext;
+      function getScratchSoundSettings() {
+        const defaults = { goo: 55, cute: 50, boing: 45, volume: 100, grass: 42, bubbles: 48, echo: 28, tone: 62 };
+        try {
+          return { ...defaults, ...JSON.parse(localStorage.getItem(scratchAudioKey) || '{}') };
+        } catch (_) {
+          return defaults;
+        }
+      }
+
+      function playBrushSound() {
+        const nowMs = performance.now();
+        if (nowMs - lastBrushSoundAt < 75) return;
+        lastBrushSoundAt = nowMs;
+
+        const settings = getScratchSoundSettings();
+        if (settings.volume <= 0) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!scratchAudioContext) scratchAudioContext = new AudioContextClass();
+          const c = scratchAudioContext;
+          if (c.state === 'suspended') c.resume();
+          const now = c.currentTime;
+          const volume = Math.max(0, Math.min(1, settings.volume / 100));
+          const tone = Math.max(0, Math.min(1, settings.tone / 100));
+          const goo = Math.max(0, Math.min(1, settings.goo / 100));
+          const grass = Math.max(0, Math.min(1, settings.grass / 100));
+          const bubbles = Math.max(0, Math.min(1, settings.bubbles / 100));
+
+          const master = c.createGain();
+          master.gain.value = volume * 0.52;
+          const filter = c.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 1600 + tone * 10400;
+          master.connect(filter).connect(c.destination);
+
+          const duration = 0.14 + goo * 0.08;
+          const buffer = c.createBuffer(1, Math.ceil(c.sampleRate * duration), c.sampleRate);
+          const samples = buffer.getChannelData(0);
+          for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+          const brush = c.createBufferSource();
+          brush.buffer = buffer;
+          const band = c.createBiquadFilter();
+          band.type = 'bandpass';
+          band.frequency.value = 700 + tone * 1600;
+          band.Q.value = 0.65;
+          const brushGain = c.createGain();
+          brushGain.gain.setValueAtTime(0.0001, now);
+          brushGain.gain.linearRampToValueAtTime(0.07 * (0.25 + grass), now + 0.03);
+          brushGain.gain.linearRampToValueAtTime(0.0001, now + duration);
+          brush.connect(band).connect(brushGain).connect(master);
+          brush.start(now);
+          brush.stop(now + duration + 0.02);
+
+          const bubble = c.createOscillator();
+          bubble.type = 'sine';
+          const freq = 420 + tone * 280;
+          bubble.frequency.setValueAtTime(freq, now + 0.02);
+          bubble.frequency.exponentialRampToValueAtTime(freq * 0.58, now + 0.15);
+          const bubbleGain = c.createGain();
+          bubbleGain.gain.setValueAtTime(0.0001, now + 0.02);
+          bubbleGain.gain.exponentialRampToValueAtTime(0.022 * bubbles, now + 0.045);
+          bubbleGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+          bubble.connect(bubbleGain).connect(master);
+          bubble.start(now + 0.02);
+          bubble.stop(now + 0.18);
+        } catch (_) {}
+      }
+
+      function stampAt(point, checkProgress = true) {
+        const direction = lastPoint ? Math.max(-0.22, Math.min(0.22, (point.x - lastPoint.x) / 130)) : 0;
+        const stamp = {
+          x: point.x,
+          y: point.y,
+          size: Number(brushSize.value),
+          angle: direction,
+          scale: (Number(brushSize.value) / 76) * (0.76 + Math.random() * 0.18) * 0.8,
+          seed: Math.floor(Math.random() * 2147483646) + 1
+        };
+        stamps.push(stamp);
+        drawGrassStamp(garden, stamp);
+        markMaskStamp(stamp);
+
+        if (checkProgress) {
+          updateScratchProgress(true);
+        }
+        if (stamps.length % 30 === 0) {
+          saveLocalPaths();
+        }
+      }
+
+      function updateCursorPosition(event) {
+        cursorCanvas.style.left = event.clientX + 'px';
+        cursorCanvas.style.top = event.clientY + 'px';
+      }
+
+      canvas.addEventListener('pointerenter', (event) => {
+        document.body.classList.add('cursor-in-board');
+        updateCursorPosition(event);
+      });
+
+      canvas.addEventListener('pointerleave', () => {
+        if (!drawing) document.body.classList.remove('cursor-in-board');
+      });
+
+      canvas.addEventListener('pointerdown', (event) => {
+        event.preventDefault();
+        canvas.setPointerCapture(event.pointerId);
+        document.body.classList.add('cursor-in-board');
+        updateCursorPosition(event);
+        drawing = true;
+        lastPoint = pagePoint(event);
+        stampAt(lastPoint, true);
+        playBrushSound();
+      });
+
+      canvas.addEventListener('pointermove', (event) => {
+        updateCursorPosition(event);
+        if (!drawing) return;
+        const point = pagePoint(event);
+        const dx = point.x - lastPoint.x;
+        const dy = point.y - lastPoint.y;
+        const distance = Math.hypot(dx, dy);
+        const spacing = Math.max(5, Number(brushSize.value) * 0.14);
+        if (distance < spacing) return;
+
+        const steps = Math.floor(distance / spacing);
+        for (let i = 1; i <= steps; i++) {
+          const isLastStep = i === steps;
+          stampAt(
+            { x: lastPoint.x + (dx * i) / steps, y: lastPoint.y + (dy * i) / steps },
+            isLastStep
+          );
+        }
+        lastPoint = point;
+        playBrushSound();
+      });
+
+      function endStroke(event) {
+        if (!drawing) return;
+        drawing = false;
+        lastPoint = null;
+        if (event && event.type === 'pointercancel') {
+          document.body.classList.remove('cursor-in-board');
+        }
+        updateScratchProgress(true);
+        saveLocalPaths();
+      }
+
+      canvas.addEventListener('pointerup', endStroke);
+      canvas.addEventListener('pointercancel', endStroke);
+
+      function resetScratchCard() {
+        stamps = [];
+        rewardRevealed = false;
+        garden.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+        maskCtx.clearRect(0, 0, MASK_W, MASK_H);
+        updateScratchProgress(false);
+        closePrizeModal();
+        try { localStorage.removeItem(paintKey); } catch (_) {}
+        paintStatus.textContent = '刮刮卡已重設，快來幫苔蘚種上綠意吧！';
+      }
+
+      brushFab.addEventListener('click', () => {
+        const open = !brushMenu.classList.contains('open');
+        brushMenu.classList.toggle('open', open);
+        brushFab.classList.toggle('open', open);
+        brushFab.setAttribute('aria-expanded', String(open));
+      });
+
+      brushSize.addEventListener('input', () => {
+        brushSizeValue.value = brushSize.value;
+        drawCursorBrush();
+      });
+
+      document.addEventListener('pointerdown', (event) => {
+        if (brushMenu.classList.contains('open') && !brushMenu.contains(event.target) && !brushFab.contains(event.target)) {
+          brushMenu.classList.remove('open');
+          brushFab.classList.remove('open');
+          brushFab.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          brushMenu.classList.remove('open');
+          brushFab.classList.remove('open');
+          brushFab.setAttribute('aria-expanded', 'false');
+          closePrizeModal();
+        }
+      });
+
+      document.getElementById('clearGarden').addEventListener('click', resetScratchCard);
+      document.getElementById('prizeClose').addEventListener('click', closePrizeModal);
+      document.getElementById('prizeAgain').addEventListener('click', resetScratchCard);
+
+      document.getElementById('savePaths').addEventListener('click', () => {
+        saveLocalPaths();
+        const blob = new Blob([JSON.stringify({ version: 4, width: canvas.clientWidth, height: canvas.clientHeight, stamps }, null, 2)], { type: 'application/json' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'moss-garden-paths.json';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+        paintStatus.textContent = '苔蘚路徑已下載並保存在此瀏覽器';
+      });
+
+      document.getElementById('exportMoss').addEventListener('click', () => {
+        canvas.toBlob((blob) => {
+          if (!blob) return;
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = 'moss-garden.png';
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+          paintStatus.textContent = '苔蘚畫布已匯出為 PNG';
+        }, 'image/png');
+      });
+
+      // 每次進入頁面都是一張全新的刮刮卡
+      try { localStorage.removeItem(paintKey); } catch (_) {}
+      stamps = [];
+      rewardRevealed = false;
+
+      brushSizeValue.value = brushSize.value;
+      drawCursorBrush();
+      requestAnimationFrame(syncCanvasSize);
+      window.addEventListener('resize', syncCanvasSize);
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(syncCanvasSize).observe(board);
+      }
+    })();
+  </script>
+</body>
+</html>
