@@ -1,0 +1,9 @@
+/* Shared display type for the four Mossspace mini games. */
+body {
+  font-family: "Huninn", "Zen Maru Gothic", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif !important;
+}
+
+body > :not(.site-topbar):not(.music-topbar):not(.site-footer),
+body > :not(.site-topbar):not(.music-topbar):not(.site-footer) *:not(svg):not(path) {
+  font-family: inherit !important;
+}

@@ -18,3 +18,23 @@
 footer.site-footer{width:min(1120px,calc(100% - 48px));margin:48px auto 0;padding:20px 0 28px;border-top:1px solid rgba(48,78,48,.16);display:flex;align-items:center;justify-content:space-between;gap:16px;color:#7f8a79;font:700 10px Nunito,"Noto Sans TC",sans-serif;letter-spacing:.05em}footer.site-footer .site-footer-brand{color:#687765}footer.site-footer .site-footer-actions{display:flex;align-items:center;gap:18px}footer.site-footer a{color:#587447;text-decoration:none}footer.site-footer .site-footer-home:hover{color:#38502f}footer.site-footer .site-footer-social{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid rgba(88,116,71,.25);border-radius:999px;background:#fffdf5;color:#587447;transition:background .18s,color .18s,transform .18s}footer.site-footer .site-footer-social:hover{transform:translateY(-1px);background:#60884f;color:#fff}footer.site-footer .site-footer-social svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
 @media(max-width:560px){footer.site-footer{width:calc(100% - 30px);margin-top:32px;align-items:flex-start;flex-direction:column}footer.site-footer .site-footer-actions{width:100%;justify-content:space-between;gap:12px}}
 @media(max-width:700px){.site-nav-wrap,.card-nav,.nav{flex-wrap:wrap;padding-block:8px}.site-nav-links,.card-nav-links,.nav-links{width:100%;flex-wrap:wrap;justify-content:flex-end;row-gap:4px}}
+
+/* Larger navigation labels with clear, padded hover targets. */
+.site-nav-wrap .site-brand,.card-nav a.card-nav-brand,.nav .brand{font-size:17px!important}
+.site-nav-links,.card-nav-links,.nav-links{gap:10px!important;font-size:14px!important}
+.site-nav-links>a,.card-nav-links>a,.nav-links>a,.site-nav-dropdown>summary{margin:0!important;padding:9px 12px!important;border-radius:12px!important;font-size:inherit!important}
+.site-nav-links>a:hover,.card-nav-links>a:hover,.nav-links>a:hover,.site-nav-dropdown>summary:hover,.site-nav-dropdown[open]>summary,.site-nav-dropdown>summary[aria-current="page"]{background:#60884f!important;color:#fff!important}
+.site-nav-dropdown .site-nav-dropdown-menu a{font-size:14px!important}
+@media(max-width:700px){.site-nav-wrap .site-brand,.card-nav a.card-nav-brand,.nav .brand{font-size:15px!important}.site-nav-links,.card-nav-links,.nav-links{gap:7px!important;font-size:13px!important}.site-nav-links>a,.card-nav-links>a,.nav-links>a,.site-nav-dropdown>summary{padding:8px 10px!important}.site-nav-dropdown .site-nav-dropdown-menu a{font-size:13px!important}}
+@media(max-width:420px){.site-nav-wrap .site-brand,.card-nav a.card-nav-brand,.nav .brand{font-size:13px!important}.site-nav-links,.card-nav-links,.nav-links{gap:5px!important;font-size:12px!important}.site-nav-links>a,.card-nav-links>a,.nav-links>a,.site-nav-dropdown>summary{padding:7px 8px!important}.site-nav-dropdown .site-nav-dropdown-menu a{font-size:12px!important}}
+
+/* Full-width footer rule and more readable footer type. */
+footer.site-footer{box-sizing:border-box;width:100%!important;max-width:none;margin-left:0!important;margin-right:0!important;padding:26px max(24px,calc((100vw - 1120px)/2)) 32px!important;min-height:88px;border-top:1px solid rgba(48,78,48,.2);font-size:14px!important}
+footer.site-footer .site-footer-brand,footer.site-footer .site-footer-actions,footer.site-footer .site-footer-home,footer.site-footer .site-footer-social{font-size:14px!important}
+@media(max-width:560px){footer.site-footer{width:100%!important;margin-top:32px;padding:20px 15px 24px!important;min-height:0}footer.site-footer .site-footer-actions{width:100%;justify-content:space-between}}
+footer.site-footer{background:#3f6546!important;border-top-color:rgba(255,255,255,.28)!important;color:#fff!important}
+footer.site-footer .site-footer-brand,footer.site-footer .site-footer-home,footer.site-footer a,footer.site-footer .site-footer-social{color:#fff!important}
+footer.site-footer .site-footer-social{border-color:rgba(255,255,255,.65)!important;background:rgba(255,255,255,.12)!important}
+footer.site-footer .site-footer-social:hover{background:rgba(255,255,255,.24)!important;color:#fff!important}
+
+footer.site-footer .site-footer-home{display:inline-flex;align-items:center;gap:7px}footer.site-footer .site-footer-home svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
